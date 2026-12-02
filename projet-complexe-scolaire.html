@@ -4,10 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Business plan du projet Complexe scolaire">
+  <meta name="description" content="Business plan interactif du complexe scolaire de Dschang">
   <title>Complexe scolaire - Famille NGANKEM</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./auth.js"></script>
+  <script src="./projet-complexe-scolaire.js" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -15,21 +16,463 @@
     <header class="topbar">
       <div>
         <p class="eyebrow">PROJET</p>
-        <h1>Complexe scolaire</h1>
-        <p class="subhead">Crèche + maternelle + primaire.</p>
+        <h1>Complexe scolaire — Dschang</h1>
+        <p class="subhead">Crèche, école maternelle et école primaire bilingues.</p>
       </div>
-      <a class="secondary nav-link" href="projets.html">
-        ← Projets
-      </a>
+      <div class="toolbar-actions">
+        <button id="reset-button" class="secondary" type="button">
+          ↺ Valeurs par défaut
+        </button>
+        <a class="secondary nav-link" href="projets.html">
+          ← Projets
+        </a>
+      </div>
     </header>
 
-    <section class="panel business-plan-placeholder">
-      <div class="placeholder-icon">📄</div>
-      <h2>Business plan à venir</h2>
+    <!-- RESULT -->
+    <section class="balance-card">
+      <div class="balance-top">
+        <span class="balance-label">RÉSULTAT D'EXPLOITATION ANNUEL</span>
+        <span class="balance-icon">₣</span>
+      </div>
+      <div id="result-amount" class="balance-amount">0 FCFA</div>
+      <div class="balance-bottom">
+        <span id="result-revenue">Chiffre d'affaires annuel : 0 FCFA</span>
+        <span id="result-charges-total">Charges totales annuelles : 0 FCFA</span>
+      </div>
+      <p id="result-status" class="result-status">—</p>
+    </section>
+
+    <!-- RESUME -->
+    <section class="panel">
+      <h2>Résumé</h2>
       <p class="muted">
-        Le contenu de ce business plan sera ajouté prochainement.
+        Complexe éducatif privé à Dschang (Cameroun) : crèche, maternelle et
+        primaire bilingues, en classes à effectif réduit de 12 élèves par
+        section (francophone / anglophone). Capacité totale : 252 enfants et
+        élèves pour 18 salles.
       </p>
     </section>
+
+    <!-- CONFIGURATION (STATIC) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Configuration du complexe</h2>
+          <p class="muted">Structure pédagogique — fixe, non modifiable.</p>
+        </div>
+        <span class="count-badge">252 places</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Structure</th>
+              <th class="text-center">Francophone</th>
+              <th class="text-center">Anglophone</th>
+              <th class="text-center">Total</th>
+              <th class="text-center">Salles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Crèche</td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center">36</td>
+              <td class="text-center">—</td>
+            </tr>
+            <tr>
+              <td>Maternelle (3 niveaux)</td>
+              <td class="text-center">36</td>
+              <td class="text-center">36</td>
+              <td class="text-center">72</td>
+              <td class="text-center">6</td>
+            </tr>
+            <tr>
+              <td>Primaire (6 niveaux)</td>
+              <td class="text-center">72</td>
+              <td class="text-center">72</td>
+              <td class="text-center">144</td>
+              <td class="text-center">12</td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL</strong></td>
+              <td class="text-center">—</td>
+              <td class="text-center">—</td>
+              <td class="text-center"><strong>252</strong></td>
+              <td class="text-center"><strong>18</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TARIFFS (EDITABLE) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Hypothèses tarifaires</h2>
+          <p class="muted">Modifiables — le chiffre d'affaires se met à jour automatiquement.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="tarif-creche">Tarif crèche (FCFA / mois / enfant)</label>
+          <input id="tarif-creche" type="number" min="0" step="500" value="15000">
+        </div>
+        <div class="form-field">
+          <label for="tarif-maternelle">Tarif maternelle (FCFA / an / élève)</label>
+          <input id="tarif-maternelle" type="number" min="0" step="1000" value="50000">
+        </div>
+        <div class="form-field">
+          <label for="tarif-primaire">Tarif primaire (FCFA / an / élève)</label>
+          <input id="tarif-primaire" type="number" min="0" step="1000" value="100000">
+        </div>
+      </div>
+
+      <div class="scenario-buttons">
+        <button type="button" class="secondary" data-scenario="50000,100000">
+          Scénario de base
+        </button>
+        <button type="button" class="secondary" data-scenario="60000,110000">
+          Scénario intermédiaire
+        </button>
+        <button type="button" class="secondary" data-scenario="70000,120000">
+          Scénario renforcé
+        </button>
+      </div>
+
+      <div class="table-wrapper" style="margin-top: 22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Activité</th>
+              <th class="text-center">Effectif</th>
+              <th class="amount-column">Recette annuelle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Crèche</td>
+              <td class="text-center">36</td>
+              <td id="recette-creche" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Maternelle</td>
+              <td class="text-center">72</td>
+              <td id="recette-maternelle" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Primaire</td>
+              <td class="text-center">144</td>
+              <td id="recette-primaire" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL</strong></td>
+              <td class="text-center">252</td>
+              <td id="recette-total" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STAFF BUDGET (STATIC HEADCOUNT, EDITABLE SALARIES) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Budget du personnel</h2>
+          <p class="muted">Effectifs fixes (30 employés), salaires modifiables.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fonction</th>
+              <th class="text-center">Effectif</th>
+              <th class="text-center">Salaire unitaire</th>
+              <th class="amount-column">Total mensuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Enseignants maternelle</td>
+              <td class="text-center">6</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="enseignantsMaternelle" type="number" min="0" step="1000" value="60000">
+              </td>
+              <td data-role-total="enseignantsMaternelle" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Enseignants primaire</td>
+              <td class="text-center">12</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="enseignantsPrimaire" type="number" min="0" step="1000" value="60000">
+              </td>
+              <td data-role-total="enseignantsPrimaire" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Éducatrices crèche</td>
+              <td class="text-center">4</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="educatricesCreche" type="number" min="0" step="1000" value="55000">
+              </td>
+              <td data-role-total="educatricesCreche" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Directeur</td>
+              <td class="text-center">1</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="directeur" type="number" min="0" step="1000" value="120000">
+              </td>
+              <td data-role-total="directeur" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Secrétaire</td>
+              <td class="text-center">1</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="secretaire" type="number" min="0" step="1000" value="60000">
+              </td>
+              <td data-role-total="secretaire" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Comptable / gestionnaire</td>
+              <td class="text-center">1</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="comptable" type="number" min="0" step="1000" value="80000">
+              </td>
+              <td data-role-total="comptable" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Agents d'entretien</td>
+              <td class="text-center">2</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="agentsEntretien" type="number" min="0" step="1000" value="35000">
+              </td>
+              <td data-role-total="agentsEntretien" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Agents de sécurité</td>
+              <td class="text-center">2</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="agentsSecurite" type="number" min="0" step="1000" value="40000">
+              </td>
+              <td data-role-total="agentsSecurite" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Cuisinier</td>
+              <td class="text-center">1</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="cuisinier" type="number" min="0" step="1000" value="45000">
+              </td>
+              <td data-role-total="cuisinier" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL</strong></td>
+              <td class="text-center"><strong>30</strong></td>
+              <td></td>
+              <td id="staff-budget-total" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-grid" style="margin-top: 18px; grid-template-columns: 1fr;">
+        <div class="form-field">
+          <label for="taux-charges-patronales">Taux de charges patronales (%)</label>
+          <input id="taux-charges-patronales" type="number" min="0" step="0.5" value="10">
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER CHARGES (EDITABLE) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Autres charges d'exploitation</h2>
+          <p class="muted">Budgets mensuels modifiables (hors loyer, repas, transport, impôts, amortissements).</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Poste</th>
+              <th class="text-center">Budget mensuel</th>
+              <th class="amount-column">Budget annuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Eau et électricité</td>
+              <td>
+                <input class="table-input charge-input" data-key="eauElectricite" type="number" min="0" step="5000" value="100000">
+              </td>
+              <td data-charge-annual="eauElectricite" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Internet et téléphone</td>
+              <td>
+                <input class="table-input charge-input" data-key="internetTelephone" type="number" min="0" step="5000" value="30000">
+              </td>
+              <td data-charge-annual="internetTelephone" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Fournitures scolaires et administratives</td>
+              <td>
+                <input class="table-input charge-input" data-key="fournitures" type="number" min="0" step="5000" value="100000">
+              </td>
+              <td data-charge-annual="fournitures" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Matériel pédagogique</td>
+              <td>
+                <input class="table-input charge-input" data-key="materielPedagogique" type="number" min="0" step="5000" value="80000">
+              </td>
+              <td data-charge-annual="materielPedagogique" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Entretien et réparations</td>
+              <td>
+                <input class="table-input charge-input" data-key="entretienReparations" type="number" min="0" step="5000" value="60000">
+              </td>
+              <td data-charge-annual="entretienReparations" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Hygiène et nettoyage</td>
+              <td>
+                <input class="table-input charge-input" data-key="hygiene" type="number" min="0" step="5000" value="40000">
+              </td>
+              <td data-charge-annual="hygiene" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Communication et publicité</td>
+              <td>
+                <input class="table-input charge-input" data-key="communication" type="number" min="0" step="5000" value="30000">
+              </td>
+              <td data-charge-annual="communication" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Imprévus</td>
+              <td>
+                <input class="table-input charge-input" data-key="imprevus" type="number" min="0" step="5000" value="50000">
+              </td>
+              <td data-charge-annual="imprevus" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL</strong></td>
+              <td id="charges-budget-total-mensuel" class="text-center"><strong>0 FCFA</strong></td>
+              <td id="charges-budget-total-annuel" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMPTE D'EXPLOITATION (COMPUTED) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Compte d'exploitation prévisionnel</h2>
+          <p class="muted">Calculé automatiquement à partir des hypothèses ci-dessus.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicateur</th>
+              <th class="amount-column">Mensuel moyen</th>
+              <th class="amount-column">Annuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chiffre d'affaires</td>
+              <td id="ce-ca-mensuel" class="amount-column">0 FCFA</td>
+              <td id="ce-ca-annuel" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Salaires</td>
+              <td id="ce-salaires-mensuel" class="amount-column">0 FCFA</td>
+              <td id="ce-salaires-annuel" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Provision charges patronales</td>
+              <td id="ce-patronales-mensuel" class="amount-column">0 FCFA</td>
+              <td id="ce-patronales-annuel" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Autres charges</td>
+              <td id="ce-autres-mensuel" class="amount-column">0 FCFA</td>
+              <td id="ce-autres-annuel" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL CHARGES</strong></td>
+              <td id="ce-total-mensuel" class="amount-column"><strong>0 FCFA</strong></td>
+              <td id="ce-total-annuel" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+            <tr>
+              <td><strong>RÉSULTAT D'EXPLOITATION</strong></td>
+              <td id="ce-resultat-mensuel" class="amount-column"><strong>0 FCFA</strong></td>
+              <td id="ce-resultat-annuel" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONDENSED LITERATURE -->
+    <details class="panel literature">
+      <summary>Leviers d'amélioration de la rentabilité</summary>
+      <ul>
+        <li>Mutualiser les fonctions administratives et revoir le dimensionnement du personnel non pédagogique.</li>
+        <li>Construire un budget d'ouverture progressif selon les inscriptions réelles plutôt que d'engager immédiatement toutes les charges de pleine capacité.</li>
+        <li>Étudier frais d'inscription, fournitures, activités extrascolaires et transport scolaire comme recettes complémentaires.</li>
+        <li>Réaliser une enquête de prix auprès des écoles concurrentes de Dschang avant toute révision tarifaire.</li>
+      </ul>
+    </details>
+
+    <details class="panel literature">
+      <summary>Principaux risques</summary>
+      <ul>
+        <li><strong>Effectifs inférieurs à la capacité</strong> — prévoir plusieurs scénarios de remplissage et ajuster les embauches.</li>
+        <li><strong>Impayés ou retards de paiement</strong> — échéancier écrit et suivi des paiements.</li>
+        <li><strong>Coûts salariaux sous-estimés</strong> — faire valider les rémunérations et charges par un professionnel local.</li>
+        <li><strong>Contraintes réglementaires</strong> — obtenir les autorisations nécessaires avant l'ouverture.</li>
+        <li><strong>Déficit de trésorerie saisonnier</strong> — prévoir un fonds de roulement et suivre la trésorerie chaque mois.</li>
+      </ul>
+    </details>
+
+    <details class="panel literature">
+      <summary>Investissement initial et informations à confirmer</summary>
+      <p class="muted">
+        Enveloppe de référence retenue dans les échanges préparatoires :
+        15 000 000 FCFA (travaux, mobilier, matériel pédagogique, équipements
+        sanitaires, fonds de roulement — à ventiler et confirmer).
+      </p>
+      <ul>
+        <li>Le bâtiment existe-t-il déjà et appartient-il au promoteur ?</li>
+        <li>Les 15 millions FCFA couvrent-ils travaux + équipement + fonds de roulement, ou une partie seulement ?</li>
+        <li>Le transport scolaire et les repas seront-ils proposés, ou laissés à la charge des parents ?</li>
+        <li>Les frais annuels seront-ils payables en une fois ou en plusieurs échéances ?</li>
+        <li>Quel taux de remplissage est réaliste la 1ère, 2e et 3e année ?</li>
+      </ul>
+    </details>
+
+    <p class="last-saved">
+      Avertissement : document de travail prévisionnel basé sur des
+      hypothèses à confirmer (étude de marché locale, validation
+      réglementaire, devis de construction/équipement, expertise comptable)
+      avant toute présentation bancaire ou lancement du projet.
+    </p>
 
     <footer>
       Caisse familiale · Données stockées de manière sécurisée.
