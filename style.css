@@ -542,5 +542,66 @@ footer {
   text-align: center;
 }
 
+/* NAV LINKS */
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-card h2 {
+  margin-top: 4px;
+}
+
+.project-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  background: #edf3ff;
+  font-size: 24px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 16px;
+  text-decoration: none;
+}
+
+/* BUSINESS PLAN PLACEHOLDER */
+
+.business-plan-placeholder {
+  text-align: center;
+  padding: 60px 25px;
+}
+
+.placeholder-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #edf3ff;
+  font-size: 26px;
+}
+
 
 

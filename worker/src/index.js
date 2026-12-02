@@ -63,6 +63,11 @@ export default {
         );
       }
 
+      // Session check (used by pages other than the main dashboard)
+      if (url.pathname === "/api/verify" && request.method === "GET") {
+        return withCors(json({ ok: true }), allowedOrigin);
+      }
+
       // Read JSON document
       if (url.pathname === "/api/json" && request.method === "GET") {
         const stored = await env.CAISSE_KV.get(DATA_KEY);

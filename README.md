@@ -254,6 +254,7 @@ All API endpoints are served by the Cloudflare Worker.
 |---|---|---|---|
 | `GET` | `/api/health` | Public | Checks whether the Worker is running. |
 | `POST` | `/api/login` | Password | Authenticates the editor and returns a signed session token. |
+| `GET` | `/api/verify` | Bearer token | Checks whether a session token is still valid, without returning data. |
 | `GET` | `/api/json` | Bearer token | Retrieves the JSON document and its modification time. |
 | `PUT` | `/api/json` | Bearer token | Creates a backup and updates the stored JSON document. |
 
@@ -319,6 +320,11 @@ caisse-familiale/
 ├── index.html
 ├── app.js
 ├── style.css
+├── auth.js
+├── projets.html
+├── projet-complexe-scolaire.html
+├── projet-creche-airbnb.html
+├── projet-chambres-salle-fete.html
 │
 ├── worker/
 │   ├── src/
@@ -328,6 +334,14 @@ caisse-familiale/
 │
 └── README.md
 ```
+
+### Projects pages
+
+`projets.html` lists the family's side projects; each links to a dedicated
+page for its business plan. These pages reuse the dashboard's session
+token (`auth.js` redirects to `index.html` if there is no valid session,
+checked against the Worker's `GET /api/verify` endpoint). Business plan
+content is added progressively to each `projet-*.html` page.
 
 ## License
 
