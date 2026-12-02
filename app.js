@@ -22,6 +22,7 @@ let documentData = {
 
 let currentPage = 1;
 let isSaving = false;
+let editingId = null;
 
 /* =========================
    GENERAL HELPERS
@@ -156,6 +157,11 @@ async function loadDocument() {
   const reloadButton = $("reload-button");
 
   reloadButton.disabled = true;
+
+  if (editingId !== null) {
+    exitEditMode();
+  }
+
   setMessage("editor-message", "Chargement des données...");
 
   try {
@@ -175,7 +181,7 @@ async function loadDocument() {
     renderDashboard();
 
     $("last-saved").textContent = result.modifiedTime
-      ? `Dernière modification sur Drive : ${
+      ? `Dernière modification : ${
           new Date(result.modifiedTime).toLocaleString("fr-FR")
         }`
       : "";
@@ -325,21 +331,36 @@ function renderContributions() {
         Number(contribution.somme) || 0
       );
 
-      // Delete action
+      const isEditingThisRow =
+        String(contribution.id) === String(editingId);
+
+      // Actions
       const actionsCell = document.createElement("td");
       actionsCell.className = "actions-column";
+
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.className = "edit-button";
+      editButton.textContent = isEditingThisRow
+        ? "✎ En cours"
+        : "✎ Modifier";
+      editButton.disabled = isSaving || isEditingThisRow;
+
+      editButton.addEventListener("click", () => {
+        startEditContribution(contribution.id);
+      });
 
       const deleteButton = document.createElement("button");
       deleteButton.type = "button";
       deleteButton.className = "delete-button";
       deleteButton.textContent = "🗑️ Supprimer";
-      deleteButton.disabled = isSaving;
+      deleteButton.disabled = isSaving || isEditingThisRow;
 
       deleteButton.addEventListener("click", () => {
         deleteContribution(contribution.id);
       });
 
-      actionsCell.appendChild(deleteButton);
+      actionsCell.append(editButton, deleteButton);
 
       row.append(
         dateCell,
@@ -348,6 +369,10 @@ function renderContributions() {
         amountCell,
         actionsCell
       );
+
+      if (isEditingThisRow) {
+        row.classList.add("editing-row");
+      }
 
       tbody.appendChild(row);
     });
@@ -381,7 +406,7 @@ async function saveDocument(data) {
 ========================= */
 
 async function deleteContribution(id) {
-  if (isSaving) return;
+  if (isSaving || String(id) === String(editingId)) return;
 
   const contribution = documentData.cotisations.find(
     (item) => String(item.id) === String(id)
@@ -406,7 +431,7 @@ async function deleteContribution(id) {
     `Membre : ${memberName}\n` +
     `Date : ${date}\n` +
     `Montant : ${amount}\n\n` +
-    "Une sauvegarde du fichier sera créée sur Google Drive avant la modification.\n\n" +
+    "Une sauvegarde sera créée avant la modification.\n\n" +
     "Voulez-vous vraiment continuer ?"
   );
 
@@ -447,7 +472,7 @@ async function deleteContribution(id) {
 
   setMessage(
     "editor-message",
-    "Suppression en cours : création de la sauvegarde et mise à jour de Google Drive..."
+    "Suppression en cours : création de la sauvegarde et mise à jour..."
   );
 
   try {
@@ -502,6 +527,71 @@ async function deleteContribution(id) {
 }
 
 /* =========================
+   EDIT CONTRIBUTION
+========================= */
+
+function enterEditMode(contribution) {
+  editingId = contribution.id;
+
+  $("contribution-member").value = String(contribution.membreId);
+  $("contribution-date").value = contribution.date;
+  $("contribution-amount").value = contribution.somme;
+
+  $("add-panel-title").textContent = "Modifier la cotisation";
+  $("add-panel-subtitle").textContent =
+    "Mettre à jour une contribution existante.";
+  $("add-panel-icon").textContent = "✎";
+  $("add-button").textContent = "✎ Mettre à jour la cotisation";
+  $("cancel-edit-button").hidden = false;
+
+  setMessage("editor-message", "");
+
+  $("contribution-form").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function exitEditMode() {
+  editingId = null;
+
+  $("add-panel-title").textContent = "Nouvelle cotisation";
+  $("add-panel-subtitle").textContent =
+    "Enregistrer une nouvelle contribution.";
+  $("add-panel-icon").textContent = "+";
+  $("add-button").textContent = "+ Enregistrer la cotisation";
+  $("cancel-edit-button").hidden = true;
+
+  $("contribution-form").reset();
+  setTodayAsDefault();
+}
+
+function startEditContribution(id) {
+  if (isSaving) return;
+
+  const contribution = documentData.cotisations.find(
+    (item) => String(item.id) === String(id)
+  );
+
+  if (!contribution) {
+    setMessage(
+      "editor-message",
+      "Cette cotisation est introuvable.",
+      "error"
+    );
+    return;
+  }
+
+  enterEditMode(contribution);
+  renderContributions();
+}
+
+$("cancel-edit-button").addEventListener("click", () => {
+  exitEditMode();
+  renderContributions();
+});
+
+/* =========================
    ADD CONTRIBUTION
 ========================= */
 
@@ -543,28 +633,59 @@ $("contribution-form").addEventListener(
       return;
     }
 
-    const existingIds = documentData.cotisations
-      .map((item) => Number(item.id))
-      .filter((id) => Number.isFinite(id));
+    const isEditing = editingId !== null;
 
-    const nextId = existingIds.length
-      ? Math.max(...existingIds) + 1
-      : 0;
+    let updatedData;
 
-    const newContribution = {
-      id: nextId,
-      date,
-      membreId: member.id,
-      somme: amount
-    };
+    if (isEditing) {
+      const exists = documentData.cotisations.some(
+        (item) => String(item.id) === String(editingId)
+      );
 
-    const updatedData = {
-      ...documentData,
-      cotisations: [
-        ...documentData.cotisations,
-        newContribution
-      ]
-    };
+      if (!exists) {
+        setMessage(
+          "editor-message",
+          "Cette cotisation n'existe plus.",
+          "error"
+        );
+        exitEditMode();
+        renderContributions();
+        return;
+      }
+
+      updatedData = {
+        ...documentData,
+        cotisations: documentData.cotisations.map((item) =>
+          String(item.id) === String(editingId)
+            ? { id: item.id, date, membreId: member.id, somme: amount }
+            : item
+        )
+      };
+
+    } else {
+      const existingIds = documentData.cotisations
+        .map((item) => Number(item.id))
+        .filter((id) => Number.isFinite(id));
+
+      const nextId = existingIds.length
+        ? Math.max(...existingIds) + 1
+        : 0;
+
+      const newContribution = {
+        id: nextId,
+        date,
+        membreId: member.id,
+        somme: amount
+      };
+
+      updatedData = {
+        ...documentData,
+        cotisations: [
+          ...documentData.cotisations,
+          newContribution
+        ]
+      };
+    }
 
     const addButton = $("add-button");
     const reloadButton = $("reload-button");
@@ -573,25 +694,33 @@ $("contribution-form").addEventListener(
     addButton.disabled = true;
     reloadButton.disabled = true;
 
-    addButton.textContent = "Sauvegarde en cours...";
+    addButton.textContent = isEditing
+      ? "Mise à jour en cours..."
+      : "Sauvegarde en cours...";
 
     renderContributions();
 
     setMessage(
       "editor-message",
-      "Création de la sauvegarde et enregistrement sur Google Drive..."
+      isEditing
+        ? "Mise à jour de la cotisation et création de la sauvegarde..."
+        : "Création de la sauvegarde et enregistrement..."
     );
 
     try {
       const result = await saveDocument(updatedData);
 
       documentData = updatedData;
-      currentPage = 1;
+
+      if (isEditing) {
+        exitEditMode();
+      } else {
+        currentPage = 1;
+        $("contribution-form").reset();
+        setTodayAsDefault();
+      }
 
       renderDashboard();
-
-      $("contribution-form").reset();
-      setTodayAsDefault();
 
       $("last-saved").textContent =
         `Enregistré le ${new Date().toLocaleString("fr-FR")}`;
@@ -599,8 +728,8 @@ $("contribution-form").addEventListener(
       setMessage(
         "editor-message",
         result.backupName
-          ? `Cotisation enregistrée. Sauvegarde créée : ${result.backupName}`
-          : "Cotisation enregistrée avec succès.",
+          ? `${isEditing ? "Cotisation mise à jour" : "Cotisation enregistrée"}. Sauvegarde créée : ${result.backupName}`
+          : `${isEditing ? "Cotisation mise à jour" : "Cotisation enregistrée"} avec succès.`,
         "success"
       );
 
@@ -613,13 +742,19 @@ $("contribution-form").addEventListener(
         "error"
       );
 
-      setStatus("Échec de sauvegarde", "error");
+      setStatus(
+        isEditing ? "Échec de la mise à jour" : "Échec de sauvegarde",
+        "error"
+      );
 
     } finally {
       isSaving = false;
       addButton.disabled = false;
       reloadButton.disabled = false;
-      addButton.textContent = "+ Enregistrer la cotisation";
+
+      addButton.textContent = editingId !== null
+        ? "✎ Mettre à jour la cotisation"
+        : "+ Enregistrer la cotisation";
 
       renderContributions();
     }

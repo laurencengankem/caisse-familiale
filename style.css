@@ -291,6 +291,7 @@ button:not(:disabled):active {
 .form-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
   margin-top: 22px;
 }
 
@@ -510,8 +511,31 @@ footer {
   cursor: pointer;
 }
 
-.delete-button:hover {
+.delete-button:hover:not(:disabled) {
   background: #ffe0e0;
+}
+
+.edit-button {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #bcd3f7;
+  border-radius: 8px;
+  background: #edf3ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.edit-button:hover:not(:disabled) {
+  background: #dbe8ff;
+}
+
+.actions-column button + button {
+  margin-left: 8px;
+}
+
+.editing-row {
+  background: #fff8e6;
 }
 
 .text-center {

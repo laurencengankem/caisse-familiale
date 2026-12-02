@@ -79,14 +79,14 @@
         </div>
       </section>
 
-      <!-- ADD CONTRIBUTION -->
+      <!-- ADD / EDIT CONTRIBUTION -->
       <section class="panel add-panel">
         <div class="section-heading">
           <div>
-            <h2>Nouvelle cotisation</h2>
-            <p class="muted">Enregistrer une nouvelle contribution.</p>
+            <h2 id="add-panel-title">Nouvelle cotisation</h2>
+            <p class="muted" id="add-panel-subtitle">Enregistrer une nouvelle contribution.</p>
           </div>
-          <span class="add-icon">+</span>
+          <span class="add-icon" id="add-panel-icon">+</span>
         </div>
 
         <form id="contribution-form">
@@ -119,6 +119,9 @@
           </div>
 
           <div class="form-actions">
+            <button id="cancel-edit-button" class="secondary" type="button" hidden>
+              Annuler
+            </button>
             <button id="add-button" class="primary" type="submit">
               + Enregistrer la cotisation
             </button>
@@ -175,7 +178,7 @@
     </section>
 
     <footer>
-      Caisse familiale · Données stockées de manière sécurisée sur Google Drive.
+      Caisse familiale · Données stockées de manière sécurisée.
     </footer>
 
   </main>
