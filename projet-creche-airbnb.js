@@ -7,7 +7,7 @@
 
 const APPARTEMENTS_1_CHAMBRE = 12;
 const APPARTEMENTS_2_CHAMBRES = 3;
-const CAPACITE_CRECHE = 36;
+const TOTAL_APPARTEMENTS = APPARTEMENTS_1_CHAMBRE + APPARTEMENTS_2_CHAMBRES;
 
 const EFFECTIFS_PERSONNEL = {
   educatrices: 3,
@@ -20,6 +20,7 @@ const DEFAULTS = {
   loyer2Chambres: 60000,
   tauxOccupation: 90,
   tarifCreche: 20000,
+  capaciteCreche: 36,
   tauxChargesSociales: 10,
   salaires: {
     educatrices: 55000,
@@ -102,8 +103,17 @@ function recalculate() {
     recetteLocativeAjustee
   );
 
+  const capaciteCreche = Number($("capacite-creche").value) || 0;
+
+  $("config-badge").textContent =
+    `${TOTAL_APPARTEMENTS} logements · ${capaciteCreche} places crèche`;
+  $("affectation-creche").textContent = `Crèche de ${capaciteCreche} enfants`;
+  $("config-places-creche").innerHTML = `<strong>${capaciteCreche}</strong>`;
+  $("label-recette-creche").textContent =
+    `Recette crèche (${capaciteCreche} enfants)`;
+
   const tarifCreche = Number($("tarif-creche").value) || 0;
-  const recetteCrecheMensuelle = tarifCreche * CAPACITE_CRECHE;
+  const recetteCrecheMensuelle = tarifCreche * capaciteCreche;
   const recetteCrecheAnnuelle = recetteCrecheMensuelle * 12;
 
   $("recette-creche-mensuelle").textContent = formatMoney(
@@ -195,6 +205,7 @@ function resetDefaults() {
   $("loyer-2-chambres").value = DEFAULTS.loyer2Chambres;
   $("taux-occupation").value = DEFAULTS.tauxOccupation;
   $("tarif-creche").value = DEFAULTS.tarifCreche;
+  $("capacite-creche").value = DEFAULTS.capaciteCreche;
   $("taux-charges-sociales").value = DEFAULTS.tauxChargesSociales;
 
   document.querySelectorAll(".staff-salary-input").forEach((input) => {
@@ -211,7 +222,7 @@ function resetDefaults() {
 document
   .querySelectorAll(
     "#loyer-1-chambre, #loyer-2-chambres, #taux-occupation, " +
-      "#tarif-creche, #taux-charges-sociales, " +
+      "#tarif-creche, #capacite-creche, #taux-charges-sociales, " +
       ".staff-salary-input, .charge-input"
   )
   .forEach((input) => {

@@ -59,9 +59,16 @@
       <div class="section-heading">
         <div>
           <h2>Configuration de l'immeuble</h2>
-          <p class="muted">Structure du bâtiment — fixe, non modifiable.</p>
+          <p class="muted">Nombre de logements fixe ; capacité de la crèche modifiable.</p>
         </div>
-        <span class="count-badge">15 logements · 36 places crèche</span>
+        <span id="config-badge" class="count-badge">15 logements · 36 places crèche</span>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 1fr; margin-bottom: 18px;">
+        <div class="form-field">
+          <label for="capacite-creche">Capacité de la crèche (nombre d'enfants)</label>
+          <input id="capacite-creche" type="number" min="0" step="1" value="36">
+        </div>
       </div>
 
       <div class="table-wrapper">
@@ -75,7 +82,7 @@
           <tbody>
             <tr>
               <td>Sous-sol</td>
-              <td>Crèche de 36 enfants</td>
+              <td id="affectation-creche">Crèche de 36 enfants</td>
             </tr>
             <tr>
               <td>1er étage</td>
@@ -116,7 +123,7 @@
             </tr>
             <tr>
               <td><strong>Places crèche</strong></td>
-              <td class="text-center"><strong>36</strong></td>
+              <td id="config-places-creche" class="text-center"><strong>36</strong></td>
             </tr>
           </tbody>
         </table>
@@ -187,7 +194,7 @@
       <div class="section-heading">
         <div>
           <h2>Hypothèses de la crèche</h2>
-          <p class="muted">Tarif modifiable — recette calculée sur les 36 places.</p>
+          <p class="muted">Tarif modifiable — recette calculée sur la capacité définie dans la configuration.</p>
         </div>
       </div>
 
@@ -209,7 +216,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>Recette crèche (36 enfants)</td>
+              <td id="label-recette-creche">Recette crèche (36 enfants)</td>
               <td id="recette-creche-mensuelle" class="amount-column">0 FCFA</td>
               <td id="recette-creche-annuelle" class="amount-column">0 FCFA</td>
             </tr>
