@@ -48,9 +48,9 @@
       <h2>Résumé</h2>
       <p class="muted">
         Complexe éducatif privé à Dschang (Cameroun) : crèche, maternelle et
-        primaire bilingues, en classes à effectif réduit de 12 élèves par
-        section (francophone / anglophone). Capacité totale : 252 enfants et
-        élèves pour 18 salles.
+        primaire bilingues, avec une section francophone et une section
+        anglophone par niveau. Capacité et effectifs par classe modifiables
+        ci-dessous ; le nombre de salles (18) reste fixe.
       </p>
     </section>
 
@@ -59,12 +59,27 @@
       <div class="section-heading">
         <div>
           <h2>Configuration du complexe</h2>
-          <p class="muted">Structure pédagogique — fixe, non modifiable.</p>
+          <p class="muted">Effectifs modifiables ; nombre de salles et de niveaux fixe.</p>
         </div>
-        <span class="count-badge">252 places</span>
+        <span id="config-total-badge" class="count-badge">252 places</span>
       </div>
 
-      <div class="table-wrapper">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="effectif-creche">Effectif crèche (total)</label>
+          <input id="effectif-creche" type="number" min="0" step="1" value="36">
+        </div>
+        <div class="form-field">
+          <label for="effectif-maternelle-classe">Effectif maternelle (par classe)</label>
+          <input id="effectif-maternelle-classe" type="number" min="0" step="1" value="12">
+        </div>
+        <div class="form-field">
+          <label for="effectif-primaire-classe">Effectif primaire (par classe)</label>
+          <input id="effectif-primaire-classe" type="number" min="0" step="1" value="12">
+        </div>
+      </div>
+
+      <div class="table-wrapper" style="margin-top: 22px;">
         <table>
           <thead>
             <tr>
@@ -80,28 +95,28 @@
               <td>Crèche</td>
               <td class="text-center">—</td>
               <td class="text-center">—</td>
-              <td class="text-center">36</td>
+              <td id="config-creche-total" class="text-center">36</td>
               <td class="text-center">—</td>
             </tr>
             <tr>
               <td>Maternelle (3 niveaux)</td>
-              <td class="text-center">36</td>
-              <td class="text-center">36</td>
-              <td class="text-center">72</td>
+              <td id="config-maternelle-fr" class="text-center">36</td>
+              <td id="config-maternelle-en" class="text-center">36</td>
+              <td id="config-maternelle-total" class="text-center">72</td>
               <td class="text-center">6</td>
             </tr>
             <tr>
               <td>Primaire (6 niveaux)</td>
-              <td class="text-center">72</td>
-              <td class="text-center">72</td>
-              <td class="text-center">144</td>
+              <td id="config-primaire-fr" class="text-center">72</td>
+              <td id="config-primaire-en" class="text-center">72</td>
+              <td id="config-primaire-total" class="text-center">144</td>
               <td class="text-center">12</td>
             </tr>
             <tr>
               <td><strong>TOTAL</strong></td>
               <td class="text-center">—</td>
               <td class="text-center">—</td>
-              <td class="text-center"><strong>252</strong></td>
+              <td id="config-total-all" class="text-center"><strong>252</strong></td>
               <td class="text-center"><strong>18</strong></td>
             </tr>
           </tbody>
@@ -157,22 +172,22 @@
           <tbody>
             <tr>
               <td>Crèche</td>
-              <td class="text-center">36</td>
+              <td id="ca-effectif-creche" class="text-center">36</td>
               <td id="recette-creche" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
               <td>Maternelle</td>
-              <td class="text-center">72</td>
+              <td id="ca-effectif-maternelle" class="text-center">72</td>
               <td id="recette-maternelle" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
               <td>Primaire</td>
-              <td class="text-center">144</td>
+              <td id="ca-effectif-primaire" class="text-center">144</td>
               <td id="recette-primaire" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
               <td><strong>TOTAL</strong></td>
-              <td class="text-center">252</td>
+              <td id="ca-effectif-total" class="text-center">252</td>
               <td id="recette-total" class="amount-column"><strong>0 FCFA</strong></td>
             </tr>
           </tbody>
@@ -185,7 +200,7 @@
       <div class="section-heading">
         <div>
           <h2>Budget du personnel</h2>
-          <p class="muted">Effectifs fixes (30 employés), salaires modifiables.</p>
+          <p class="muted">Effectifs fixes (28 employés), salaires modifiables.</p>
         </div>
       </div>
 
@@ -218,7 +233,7 @@
             </tr>
             <tr>
               <td>Éducatrices crèche</td>
-              <td class="text-center">4</td>
+              <td class="text-center">3</td>
               <td>
                 <input class="table-input staff-salary-input" data-role="educatricesCreche" type="number" min="0" step="1000" value="55000">
               </td>
@@ -265,16 +280,8 @@
               <td data-role-total="agentsSecurite" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
-              <td>Cuisinier</td>
-              <td class="text-center">1</td>
-              <td>
-                <input class="table-input staff-salary-input" data-role="cuisinier" type="number" min="0" step="1000" value="45000">
-              </td>
-              <td data-role-total="cuisinier" class="amount-column">0 FCFA</td>
-            </tr>
-            <tr>
               <td><strong>TOTAL</strong></td>
-              <td class="text-center"><strong>30</strong></td>
+              <td class="text-center"><strong>28</strong></td>
               <td></td>
               <td id="staff-budget-total" class="amount-column"><strong>0 FCFA</strong></td>
             </tr>

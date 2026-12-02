@@ -5,21 +5,18 @@
  * les hypotheses financieres (tarifs, salaires, charges) sont modifiables.
  */
 
-const EFFECTIFS = {
-  creche: 36,
-  maternelle: 72,
-  primaire: 144,
-  personnel: {
-    enseignantsMaternelle: 6,
-    enseignantsPrimaire: 12,
-    educatricesCreche: 4,
-    directeur: 1,
-    secretaire: 1,
-    comptable: 1,
-    agentsEntretien: 2,
-    agentsSecurite: 2,
-    cuisinier: 1
-  }
+const NIVEAUX_MATERNELLE = 3;
+const NIVEAUX_PRIMAIRE = 6;
+
+const EFFECTIFS_PERSONNEL = {
+  enseignantsMaternelle: 6,
+  enseignantsPrimaire: 12,
+  educatricesCreche: 3,
+  directeur: 1,
+  secretaire: 1,
+  comptable: 1,
+  agentsEntretien: 2,
+  agentsSecurite: 2
 };
 
 const DEFAULTS = {
@@ -27,6 +24,9 @@ const DEFAULTS = {
   tarifMaternelle: 50000,
   tarifPrimaire: 100000,
   tauxChargesPatronales: 10,
+  effectifCreche: 36,
+  effectifMaternelleParClasse: 12,
+  effectifPrimaireParClasse: 12,
   salaires: {
     enseignantsMaternelle: 60000,
     enseignantsPrimaire: 60000,
@@ -35,8 +35,7 @@ const DEFAULTS = {
     secretaire: 60000,
     comptable: 80000,
     agentsEntretien: 35000,
-    agentsSecurite: 40000,
-    cuisinier: 45000
+    agentsSecurite: 40000
   },
   autresCharges: {
     eauElectricite: 100000,
@@ -65,12 +64,39 @@ function formatMoney(amount) {
   );
 }
 
+function getEffectifs() {
+  const creche = Number($("effectif-creche").value) || 0;
+  const maternelleParClasse =
+    Number($("effectif-maternelle-classe").value) || 0;
+  const primaireParClasse =
+    Number($("effectif-primaire-classe").value) || 0;
+
+  const maternelleFr = maternelleParClasse * NIVEAUX_MATERNELLE;
+  const maternelleEn = maternelleParClasse * NIVEAUX_MATERNELLE;
+  const maternelleTotal = maternelleFr + maternelleEn;
+
+  const primaireFr = primaireParClasse * NIVEAUX_PRIMAIRE;
+  const primaireEn = primaireParClasse * NIVEAUX_PRIMAIRE;
+  const primaireTotal = primaireFr + primaireEn;
+
+  return {
+    creche,
+    maternelleFr,
+    maternelleEn,
+    maternelleTotal,
+    primaireFr,
+    primaireEn,
+    primaireTotal,
+    total: creche + maternelleTotal + primaireTotal
+  };
+}
+
 function staffMonthlyTotal() {
   let total = 0;
 
   document.querySelectorAll(".staff-salary-input").forEach((input) => {
     const role = input.dataset.role;
-    const effectif = EFFECTIFS.personnel[role] || 0;
+    const effectif = EFFECTIFS_PERSONNEL[role] || 0;
     const salaire = Number(input.value) || 0;
     const rowTotal = salaire * effectif;
 
@@ -107,13 +133,30 @@ function otherChargesMonthlyTotal() {
 }
 
 function recalculate() {
+  const effectifs = getEffectifs();
+
+  $("config-creche-total").textContent = effectifs.creche;
+  $("config-maternelle-fr").textContent = effectifs.maternelleFr;
+  $("config-maternelle-en").textContent = effectifs.maternelleEn;
+  $("config-maternelle-total").textContent = effectifs.maternelleTotal;
+  $("config-primaire-fr").textContent = effectifs.primaireFr;
+  $("config-primaire-en").textContent = effectifs.primaireEn;
+  $("config-primaire-total").textContent = effectifs.primaireTotal;
+  $("config-total-all").textContent = effectifs.total;
+  $("config-total-badge").textContent = `${effectifs.total} places`;
+
+  $("ca-effectif-creche").textContent = effectifs.creche;
+  $("ca-effectif-maternelle").textContent = effectifs.maternelleTotal;
+  $("ca-effectif-primaire").textContent = effectifs.primaireTotal;
+  $("ca-effectif-total").textContent = effectifs.total;
+
   const tarifCreche = Number($("tarif-creche").value) || 0;
   const tarifMaternelle = Number($("tarif-maternelle").value) || 0;
   const tarifPrimaire = Number($("tarif-primaire").value) || 0;
 
-  const recetteCreche = tarifCreche * 12 * EFFECTIFS.creche;
-  const recetteMaternelle = tarifMaternelle * EFFECTIFS.maternelle;
-  const recettePrimaire = tarifPrimaire * EFFECTIFS.primaire;
+  const recetteCreche = tarifCreche * 12 * effectifs.creche;
+  const recetteMaternelle = tarifMaternelle * effectifs.maternelleTotal;
+  const recettePrimaire = tarifPrimaire * effectifs.primaireTotal;
   const revenuAnnuel = recetteCreche + recetteMaternelle + recettePrimaire;
 
   $("recette-creche").textContent = formatMoney(recetteCreche);
@@ -179,6 +222,10 @@ function resetDefaults() {
   $("tarif-maternelle").value = DEFAULTS.tarifMaternelle;
   $("tarif-primaire").value = DEFAULTS.tarifPrimaire;
   $("taux-charges-patronales").value = DEFAULTS.tauxChargesPatronales;
+  $("effectif-creche").value = DEFAULTS.effectifCreche;
+  $("effectif-maternelle-classe").value =
+    DEFAULTS.effectifMaternelleParClasse;
+  $("effectif-primaire-classe").value = DEFAULTS.effectifPrimaireParClasse;
 
   document.querySelectorAll(".staff-salary-input").forEach((input) => {
     input.value = DEFAULTS.salaires[input.dataset.role];
@@ -194,7 +241,9 @@ function resetDefaults() {
 document
   .querySelectorAll(
     "#tarif-creche, #tarif-maternelle, #tarif-primaire, " +
-      "#taux-charges-patronales, .staff-salary-input, .charge-input"
+      "#taux-charges-patronales, #effectif-creche, " +
+      "#effectif-maternelle-classe, #effectif-primaire-classe, " +
+      ".staff-salary-input, .charge-input"
   )
   .forEach((input) => {
     input.addEventListener("input", recalculate);
