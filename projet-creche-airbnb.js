@@ -16,10 +16,10 @@ const EFFECTIFS_PERSONNEL = {
 };
 
 const DEFAULTS = {
-  loyer1Chambre: 60000,
-  loyer2Chambres: 90000,
+  loyer1Chambre: 40000,
+  loyer2Chambres: 60000,
   tauxOccupation: 90,
-  tarifCreche: 15000,
+  tarifCreche: 20000,
   tauxChargesSociales: 10,
   salaires: {
     educatrices: 55000,
