@@ -66,6 +66,32 @@ h2 {
   white-space: nowrap;
 }
 
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.projects-shortcut {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #edf3ff;
+  font-size: 28px;
+  text-decoration: none;
+  transition: background .15s ease, transform .15s ease;
+}
+
+.projects-shortcut:hover {
+  background: #dbe8ff;
+}
+
+.projects-shortcut:active {
+  transform: translateY(1px);
+}
+
 .status.ok {
   background: #e3f7ec;
   color: #17643a;

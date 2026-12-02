@@ -76,11 +76,13 @@ async function api(path, options = {}) {
 function showDashboard() {
   loginPanel.hidden = true;
   dashboardPanel.hidden = false;
+  $("projects-shortcut").hidden = false;
 }
 
 function showLogin() {
   loginPanel.hidden = false;
   dashboardPanel.hidden = true;
+  $("projects-shortcut").hidden = true;
 }
 
 function signOut(showMessage = true) {
