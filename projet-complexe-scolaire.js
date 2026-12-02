@@ -21,8 +21,8 @@ const EFFECTIFS_PERSONNEL = {
 
 const DEFAULTS = {
   tarifCreche: 15000,
-  tarifMaternelle: 60000,
-  tarifPrimaire: 120000,
+  tarifMaternelle: 50000,
+  tarifPrimaire: 100000,
   tauxChargesPatronales: 10,
   effectifCreche: 36,
   effectifMaternelleParClasse: 18,
