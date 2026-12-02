@@ -4,10 +4,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Business plan du projet Crèche et hébergement">
+  <meta name="description" content="Business plan interactif de l'immeuble crèche et locatif à Dschang">
   <title>Crèche &amp; hébergement - Famille NGANKEM</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./auth.js"></script>
+  <script src="./projet-creche-airbnb.js" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -15,21 +16,428 @@
     <header class="topbar">
       <div>
         <p class="eyebrow">PROJET</p>
-        <h1>Crèche &amp; hébergement</h1>
-        <p class="subhead">Crèche + chambres à louer + Airbnb.</p>
+        <h1>Crèche &amp; hébergement — Dschang</h1>
+        <p class="subhead">Immeuble R+3 : crèche au rez-de-chaussée, appartements locatifs aux étages.</p>
       </div>
-      <a class="secondary nav-link" href="projets.html">
-        ← Projets
-      </a>
+      <div class="toolbar-actions">
+        <button id="reset-button" class="secondary" type="button">
+          ↺ Valeurs par défaut
+        </button>
+        <a class="secondary nav-link" href="projets.html">
+          ← Projets
+        </a>
+      </div>
     </header>
 
-    <section class="panel business-plan-placeholder">
-      <div class="placeholder-icon">📄</div>
-      <h2>Business plan à venir</h2>
+    <!-- RESULT -->
+    <section class="balance-card">
+      <div class="balance-top">
+        <span class="balance-label">SOLDE PRÉVISIONNEL ANNUEL</span>
+        <span class="balance-icon">₣</span>
+      </div>
+      <div id="result-amount" class="balance-amount">0 FCFA</div>
+      <div class="balance-bottom">
+        <span id="result-revenue">Chiffre d'affaires annuel ajusté : 0 FCFA</span>
+        <span id="result-charges-total">Charges de la crèche annuelles : 0 FCFA</span>
+      </div>
+      <p id="result-status" class="result-status">—</p>
+    </section>
+
+    <!-- RESUME -->
+    <section class="panel">
+      <h2>Résumé</h2>
       <p class="muted">
-        Le contenu de ce business plan sera ajouté prochainement.
+        Immeuble de quatre niveaux à Dschang : un rez-de-chaussée dédié à une
+        crèche de 36 enfants, et trois étages de logements loués (appartements
+        d'une et deux chambres). Deux activités complémentaires : revenus
+        locatifs réguliers et exploitation de la crèche.
       </p>
     </section>
+
+    <!-- CONFIGURATION (STATIC) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Configuration de l'immeuble</h2>
+          <p class="muted">Structure du bâtiment — fixe, non modifiable.</p>
+        </div>
+        <span class="count-badge">15 logements · 36 places crèche</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Niveau</th>
+              <th>Affectation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rez-de-chaussée</td>
+              <td>Crèche de 36 enfants</td>
+            </tr>
+            <tr>
+              <td>1er étage</td>
+              <td>4 appartements d'une chambre + 1 appartement de deux chambres</td>
+            </tr>
+            <tr>
+              <td>2e étage</td>
+              <td>4 appartements d'une chambre + 1 appartement de deux chambres</td>
+            </tr>
+            <tr>
+              <td>3e étage</td>
+              <td>4 appartements d'une chambre + 1 appartement de deux chambres</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrapper" style="margin-top: 18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Type de logement</th>
+              <th class="text-center">Nombre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Appartement d'une chambre</td>
+              <td class="text-center">12</td>
+            </tr>
+            <tr>
+              <td>Appartement de deux chambres</td>
+              <td class="text-center">3</td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL appartements</strong></td>
+              <td class="text-center"><strong>15</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Places crèche</strong></td>
+              <td class="text-center"><strong>36</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RENTAL ASSUMPTIONS (EDITABLE) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Hypothèses locatives</h2>
+          <p class="muted">Modifiables — les recettes se mettent à jour automatiquement.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="loyer-1-chambre">Loyer appart. 1 chambre (FCFA / mois)</label>
+          <input id="loyer-1-chambre" type="number" min="0" step="5000" value="60000">
+        </div>
+        <div class="form-field">
+          <label for="loyer-2-chambres">Loyer appart. 2 chambres (FCFA / mois)</label>
+          <input id="loyer-2-chambres" type="number" min="0" step="5000" value="90000">
+        </div>
+        <div class="form-field">
+          <label for="taux-occupation">Taux d'occupation des appartements (%)</label>
+          <input id="taux-occupation" type="number" min="0" max="100" step="1" value="90">
+        </div>
+      </div>
+
+      <div class="table-wrapper" style="margin-top: 22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Type de logement</th>
+              <th class="text-center">Nombre</th>
+              <th class="amount-column">Recette mensuelle (100 %)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Appartement 1 chambre</td>
+              <td class="text-center">12</td>
+              <td id="recette-1-chambre" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Appartement 2 chambres</td>
+              <td class="text-center">3</td>
+              <td id="recette-2-chambres" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL locatif (100 %)</strong></td>
+              <td class="text-center">15</td>
+              <td id="recette-locative-totale" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL locatif ajusté (taux d'occupation)</strong></td>
+              <td class="text-center">—</td>
+              <td id="recette-locative-ajustee" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CRECHE REVENUE (EDITABLE) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Hypothèses de la crèche</h2>
+          <p class="muted">Tarif modifiable — recette calculée sur les 36 places.</p>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 1fr;">
+        <div class="form-field">
+          <label for="tarif-creche">Tarif mensuel par enfant (FCFA)</label>
+          <input id="tarif-creche" type="number" min="0" step="500" value="15000">
+        </div>
+      </div>
+
+      <div class="table-wrapper" style="margin-top: 22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicateur</th>
+              <th class="amount-column">Mensuel</th>
+              <th class="amount-column">Annuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recette crèche (36 enfants)</td>
+              <td id="recette-creche-mensuelle" class="amount-column">0 FCFA</td>
+              <td id="recette-creche-annuelle" class="amount-column">0 FCFA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CRECHE OPERATING BUDGET (EDITABLE) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Budget de fonctionnement de la crèche</h2>
+          <p class="muted">Effectifs fixes (5 employés), salaires et charges modifiables.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Personnel</th>
+              <th class="text-center">Effectif</th>
+              <th class="text-center">Salaire unitaire</th>
+              <th class="amount-column">Total mensuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Éducatrices</td>
+              <td class="text-center">3</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="educatrices" type="number" min="0" step="1000" value="55000">
+              </td>
+              <td data-role-total="educatrices" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Cuisinière</td>
+              <td class="text-center">1</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="cuisiniere" type="number" min="0" step="1000" value="45000">
+              </td>
+              <td data-role-total="cuisiniere" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Agent d'entretien</td>
+              <td class="text-center">1</td>
+              <td>
+                <input class="table-input staff-salary-input" data-role="agentEntretien" type="number" min="0" step="1000" value="35000">
+              </td>
+              <td data-role-total="agentEntretien" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td><strong>Total salaires</strong></td>
+              <td class="text-center"><strong>5</strong></td>
+              <td></td>
+              <td id="staff-salaires-total" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+            <tr>
+              <td colspan="3">Provision charges sociales (%)</td>
+              <td>
+                <input id="taux-charges-sociales" class="table-input" type="number" min="0" step="0.5" value="10">
+              </td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL PERSONNEL</strong></td>
+              <td class="text-center">—</td>
+              <td></td>
+              <td id="staff-total-personnel" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrapper" style="margin-top: 18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Autres charges</th>
+              <th class="text-center">Budget mensuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Alimentation et goûters</td>
+              <td>
+                <input class="table-input charge-input" data-key="alimentation" type="number" min="0" step="5000" value="90000">
+              </td>
+            </tr>
+            <tr>
+              <td>Produits d'hygiène et nettoyage</td>
+              <td>
+                <input class="table-input charge-input" data-key="hygiene" type="number" min="0" step="5000" value="25000">
+              </td>
+            </tr>
+            <tr>
+              <td>Matériel pédagogique et jouets</td>
+              <td>
+                <input class="table-input charge-input" data-key="materielPedagogique" type="number" min="0" step="5000" value="20000">
+              </td>
+            </tr>
+            <tr>
+              <td>Eau et électricité</td>
+              <td>
+                <input class="table-input charge-input" data-key="eauElectricite" type="number" min="0" step="5000" value="25000">
+              </td>
+            </tr>
+            <tr>
+              <td>Entretien et petites réparations</td>
+              <td>
+                <input class="table-input charge-input" data-key="entretienReparations" type="number" min="0" step="5000" value="15000">
+              </td>
+            </tr>
+            <tr>
+              <td>Administration et divers</td>
+              <td>
+                <input class="table-input charge-input" data-key="administration" type="number" min="0" step="5000" value="10000">
+              </td>
+            </tr>
+            <tr>
+              <td><strong>TOTAL AUTRES CHARGES</strong></td>
+              <td id="autres-charges-total" class="text-center"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CRECHE PROFITABILITY (COMPUTED) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Rentabilité de la crèche</h2>
+          <p class="muted">Calculée automatiquement à partir des hypothèses ci-dessus.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicateur</th>
+              <th class="amount-column">Mensuel</th>
+              <th class="amount-column">Annuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recettes</td>
+              <td id="creche-recettes-mensuel" class="amount-column">0 FCFA</td>
+              <td id="creche-recettes-annuel" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td>Charges</td>
+              <td id="creche-charges-mensuel" class="amount-column">0 FCFA</td>
+              <td id="creche-charges-annuel" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td><strong>EXCÉDENT PRÉVISIONNEL</strong></td>
+              <td id="creche-excedent-mensuel" class="amount-column"><strong>0 FCFA</strong></td>
+              <td id="creche-excedent-annuel" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GLOBAL OPERATING ACCOUNT (COMPUTED) -->
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Compte d'exploitation global</h2>
+          <p class="muted">Chiffre d'affaires combiné (locatif + crèche), charges de la crèche déduites.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Scénario</th>
+              <th class="amount-column">Chiffre d'affaires mensuel</th>
+              <th class="amount-column">Solde prévisionnel mensuel</th>
+              <th class="amount-column">Solde prévisionnel annuel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pleine occupation (100 %)</td>
+              <td id="ce-ca-plein" class="amount-column">0 FCFA</td>
+              <td id="ce-solde-plein-mensuel" class="amount-column">0 FCFA</td>
+              <td id="ce-solde-plein-annuel" class="amount-column">0 FCFA</td>
+            </tr>
+            <tr>
+              <td id="ce-scenario-ajuste-label"><strong>Taux d'occupation actuel</strong></td>
+              <td id="ce-ca-ajuste" class="amount-column"><strong>0 FCFA</strong></td>
+              <td id="ce-solde-ajuste-mensuel" class="amount-column"><strong>0 FCFA</strong></td>
+              <td id="ce-solde-ajuste-annuel" class="amount-column"><strong>0 FCFA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="muted" style="margin-top: 14px;">
+        Ce solde reste à diminuer des charges propres aux appartements
+        (entretien, assurances, impôts, frais de gestion, éventuel emprunt).
+      </p>
+    </section>
+
+    <!-- CONDENSED LITERATURE -->
+    <details class="panel literature">
+      <summary>Points à vérifier avant le lancement</summary>
+      <ul>
+        <li>Confirmer la faisabilité des cinq logements par étage avec un architecte.</li>
+        <li>Vérifier les surfaces, la ventilation et l'indépendance des accès.</li>
+        <li>Vérifier les exigences réglementaires pour accueillir 36 enfants dans la crèche.</li>
+        <li>Confirmer les normes d'encadrement et les autorisations administratives.</li>
+        <li>Valider les salaires, les charges sociales et les coûts alimentaires.</li>
+        <li>Prévoir les charges immobilières, les assurances et les impôts.</li>
+      </ul>
+    </details>
+
+    <p class="last-saved">
+      Avertissement : document de travail prévisionnel basé sur des
+      hypothèses à confirmer (étude de marché locale, devis architectural,
+      validation réglementaire) avant toute présentation bancaire ou
+      lancement du projet.
+    </p>
 
     <footer>
       Caisse familiale · Données stockées de manière sécurisée.
