@@ -5,3 +5,7 @@ compatibility_date = "2026-11-10"
 [vars]
 ALLOWED_ORIGIN = "https://laurencengankem.github.io"
 BACKUP_PREFIX = "json-backup"
+
+[[kv_namespaces]]
+binding = "CAISSE_KV"
+id = "688103bafbae48ad9f59f45a1f13666d"

@@ -1,7 +1,6 @@
 
-const TOKEN_URL = "https://oauth2.googleapis.com/token";
-const DRIVE_API = "https://www.googleapis.com/drive/v3";
-const DRIVE_UPLOAD = "https://www.googleapis.com/upload/drive/v3";
+const DATA_KEY = "data";
+const MODIFIED_KEY = "modifiedTime";
 
 export default {
   async fetch(request, env) {
@@ -64,32 +63,20 @@ export default {
         );
       }
 
-      // Read JSON file
+      // Read JSON document
       if (url.pathname === "/api/json" && request.method === "GET") {
-        const file = await driveRequest(
-          env,
-          `/files/${encodeURIComponent(env.DRIVE_FILE_ID)}?alt=media`
-        );
+        const stored = await env.CAISSE_KV.get(DATA_KEY);
 
-        if (!file.ok) {
-          throw new Error(
-            `Google Drive read failed (${file.status}): ${await file.text()}`
-          );
-        }
+        const data = stored
+          ? JSON.parse(stored)
+          : { membres: [], cotisations: [] };
 
-        const data = await file.json();
-
-        const metadata = await driveRequest(
-          env,
-          `/files/${encodeURIComponent(env.DRIVE_FILE_ID)}?fields=id,name,mimeType,modifiedTime`
-        );
-
-        const meta = metadata.ok ? await metadata.json() : {};
+        const modifiedTime = await env.CAISSE_KV.get(MODIFIED_KEY);
 
         return withCors(
           json({
             data,
-            modifiedTime: meta.modifiedTime || null
+            modifiedTime: modifiedTime || null
           }),
           allowedOrigin
         );
@@ -134,62 +121,31 @@ export default {
           );
         }
 
-        // 1. Create backup BEFORE modifying original file
+        // 1. Back up the current document BEFORE overwriting it
+        const current = await env.CAISSE_KV.get(DATA_KEY);
+
         const timestamp = new Date()
           .toISOString()
           .replace(/[:.]/g, "-");
 
-        const backupName =
-          `${env.BACKUP_PREFIX || "json-backup"}-${timestamp}.json`;
+        const backupKey =
+          `${env.BACKUP_PREFIX || "json-backup"}-${timestamp}`;
 
-        const copyResponse = await driveRequest(
-          env,
-          `/files/${encodeURIComponent(env.DRIVE_FILE_ID)}/copy?fields=id,name`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              name: backupName
-            })
-          }
-        );
-
-        if (!copyResponse.ok) {
-          throw new Error(
-            `Backup creation failed (${copyResponse.status}): ${await copyResponse.text()}. Original file was not changed.`
-          );
+        if (current !== null) {
+          await env.CAISSE_KV.put(backupKey, current);
         }
 
-        const backup = await copyResponse.json();
+        // 2. Update the document ONLY after the backup succeeds
+        const modifiedTime = new Date().toISOString();
 
-        // 2. Update original file ONLY after backup succeeds
-        const accessToken = await getGoogleAccessToken(env);
-
-        const updateResponse = await fetch(
-          `${DRIVE_UPLOAD}/files/${encodeURIComponent(env.DRIVE_FILE_ID)}?uploadType=media`,
-          {
-            method: "PATCH",
-            headers: {
-              "Authorization": `Bearer ${accessToken}`,
-              "Content-Type": "application/json; charset=UTF-8"
-            },
-            body: serialized
-          }
-        );
-
-        if (!updateResponse.ok) {
-          throw new Error(
-            `Backup ${backup.name} was created, but saving failed (${updateResponse.status}): ${await updateResponse.text()}`
-          );
-        }
+        await env.CAISSE_KV.put(DATA_KEY, serialized);
+        await env.CAISSE_KV.put(MODIFIED_KEY, modifiedTime);
 
         return withCors(
           json({
             ok: true,
-            backupName: backup.name,
-            backupId: backup.id
+            backupName: current !== null ? backupKey : null,
+            modifiedTime
           }),
           allowedOrigin
         );
@@ -376,61 +332,3 @@ async function verifySession(request, env) {
   }
 }
 
-// ------------------------------------
-// GOOGLE OAUTH 2.0
-// ------------------------------------
-
-async function getGoogleAccessToken(env) {
-  if (
-    !env.GOOGLE_CLIENT_ID ||
-    !env.GOOGLE_CLIENT_SECRET ||
-    !env.GOOGLE_REFRESH_TOKEN
-  ) {
-    throw new Error(
-      "Missing Google OAuth secrets. Check GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_REFRESH_TOKEN."
-    );
-  }
-
-  const response = await fetch(TOKEN_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded"
-    },
-    body: new URLSearchParams({
-      client_id: env.GOOGLE_CLIENT_ID,
-      client_secret: env.GOOGLE_CLIENT_SECRET,
-      refresh_token: env.GOOGLE_REFRESH_TOKEN,
-      grant_type: "refresh_token"
-    })
-  });
-
-  const result = await response.json();
-
-  if (!response.ok || !result.access_token) {
-    throw new Error(
-      `Google OAuth failed: ${
-        result.error_description ||
-        result.error ||
-        response.status
-      }`
-    );
-  }
-
-  return result.access_token;
-}
-
-// ------------------------------------
-// GOOGLE DRIVE API
-// ------------------------------------
-
-async function driveRequest(env, path, options = {}) {
-  const accessToken = await getGoogleAccessToken(env);
-
-  return fetch(`${DRIVE_API}${path}`, {
-    ...options,
-    headers: {
-      ...(options.headers || {}),
-      "Authorization": `Bearer ${accessToken}`
-    }
-  });
-}
