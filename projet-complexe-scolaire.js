@@ -21,12 +21,12 @@ const EFFECTIFS_PERSONNEL = {
 
 const DEFAULTS = {
   tarifCreche: 15000,
-  tarifMaternelle: 50000,
-  tarifPrimaire: 100000,
+  tarifMaternelle: 60000,
+  tarifPrimaire: 120000,
   tauxChargesPatronales: 10,
   effectifCreche: 36,
-  effectifMaternelleParClasse: 12,
-  effectifPrimaireParClasse: 12,
+  effectifMaternelleParClasse: 18,
+  effectifPrimaireParClasse: 18,
   salaires: {
     enseignantsMaternelle: 60000,
     enseignantsPrimaire: 60000,
@@ -40,10 +40,9 @@ const DEFAULTS = {
   autresCharges: {
     eauElectricite: 100000,
     internetTelephone: 30000,
-    fournitures: 100000,
-    materielPedagogique: 80000,
-    entretienReparations: 60000,
-    hygiene: 40000,
+    materielPedagogique: 50000,
+    entretienReparations: 30000,
+    hygiene: 30000,
     communication: 30000,
     imprevus: 50000
   }

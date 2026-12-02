@@ -61,7 +61,7 @@
           <h2>Configuration du complexe</h2>
           <p class="muted">Effectifs modifiables ; nombre de salles et de niveaux fixe.</p>
         </div>
-        <span id="config-total-badge" class="count-badge">252 places</span>
+        <span id="config-total-badge" class="count-badge">360 places</span>
       </div>
 
       <div class="form-grid">
@@ -71,11 +71,11 @@
         </div>
         <div class="form-field">
           <label for="effectif-maternelle-classe">Effectif maternelle (par classe)</label>
-          <input id="effectif-maternelle-classe" type="number" min="0" step="1" value="12">
+          <input id="effectif-maternelle-classe" type="number" min="0" step="1" value="18">
         </div>
         <div class="form-field">
           <label for="effectif-primaire-classe">Effectif primaire (par classe)</label>
-          <input id="effectif-primaire-classe" type="number" min="0" step="1" value="12">
+          <input id="effectif-primaire-classe" type="number" min="0" step="1" value="18">
         </div>
       </div>
 
@@ -100,23 +100,23 @@
             </tr>
             <tr>
               <td>Maternelle (3 niveaux)</td>
-              <td id="config-maternelle-fr" class="text-center">36</td>
-              <td id="config-maternelle-en" class="text-center">36</td>
-              <td id="config-maternelle-total" class="text-center">72</td>
+              <td id="config-maternelle-fr" class="text-center">54</td>
+              <td id="config-maternelle-en" class="text-center">54</td>
+              <td id="config-maternelle-total" class="text-center">108</td>
               <td class="text-center">6</td>
             </tr>
             <tr>
               <td>Primaire (6 niveaux)</td>
-              <td id="config-primaire-fr" class="text-center">72</td>
-              <td id="config-primaire-en" class="text-center">72</td>
-              <td id="config-primaire-total" class="text-center">144</td>
+              <td id="config-primaire-fr" class="text-center">108</td>
+              <td id="config-primaire-en" class="text-center">108</td>
+              <td id="config-primaire-total" class="text-center">216</td>
               <td class="text-center">12</td>
             </tr>
             <tr>
               <td><strong>TOTAL</strong></td>
               <td class="text-center">—</td>
               <td class="text-center">—</td>
-              <td id="config-total-all" class="text-center"><strong>252</strong></td>
+              <td id="config-total-all" class="text-center"><strong>360</strong></td>
               <td class="text-center"><strong>18</strong></td>
             </tr>
           </tbody>
@@ -140,11 +140,11 @@
         </div>
         <div class="form-field">
           <label for="tarif-maternelle">Tarif maternelle (FCFA / an / élève)</label>
-          <input id="tarif-maternelle" type="number" min="0" step="1000" value="50000">
+          <input id="tarif-maternelle" type="number" min="0" step="1000" value="60000">
         </div>
         <div class="form-field">
           <label for="tarif-primaire">Tarif primaire (FCFA / an / élève)</label>
-          <input id="tarif-primaire" type="number" min="0" step="1000" value="100000">
+          <input id="tarif-primaire" type="number" min="0" step="1000" value="120000">
         </div>
       </div>
 
@@ -177,17 +177,17 @@
             </tr>
             <tr>
               <td>Maternelle</td>
-              <td id="ca-effectif-maternelle" class="text-center">72</td>
+              <td id="ca-effectif-maternelle" class="text-center">108</td>
               <td id="recette-maternelle" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
               <td>Primaire</td>
-              <td id="ca-effectif-primaire" class="text-center">144</td>
+              <td id="ca-effectif-primaire" class="text-center">216</td>
               <td id="recette-primaire" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
               <td><strong>TOTAL</strong></td>
-              <td id="ca-effectif-total" class="text-center">252</td>
+              <td id="ca-effectif-total" class="text-center">360</td>
               <td id="recette-total" class="amount-column"><strong>0 FCFA</strong></td>
             </tr>
           </tbody>
@@ -331,30 +331,23 @@
               <td data-charge-annual="internetTelephone" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
-              <td>Fournitures scolaires et administratives</td>
-              <td>
-                <input class="table-input charge-input" data-key="fournitures" type="number" min="0" step="5000" value="100000">
-              </td>
-              <td data-charge-annual="fournitures" class="amount-column">0 FCFA</td>
-            </tr>
-            <tr>
               <td>Matériel pédagogique</td>
               <td>
-                <input class="table-input charge-input" data-key="materielPedagogique" type="number" min="0" step="5000" value="80000">
+                <input class="table-input charge-input" data-key="materielPedagogique" type="number" min="0" step="5000" value="50000">
               </td>
               <td data-charge-annual="materielPedagogique" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
               <td>Entretien et réparations</td>
               <td>
-                <input class="table-input charge-input" data-key="entretienReparations" type="number" min="0" step="5000" value="60000">
+                <input class="table-input charge-input" data-key="entretienReparations" type="number" min="0" step="5000" value="30000">
               </td>
               <td data-charge-annual="entretienReparations" class="amount-column">0 FCFA</td>
             </tr>
             <tr>
               <td>Hygiène et nettoyage</td>
               <td>
-                <input class="table-input charge-input" data-key="hygiene" type="number" min="0" step="5000" value="40000">
+                <input class="table-input charge-input" data-key="hygiene" type="number" min="0" step="5000" value="30000">
               </td>
               <td data-charge-annual="hygiene" class="amount-column">0 FCFA</td>
             </tr>
