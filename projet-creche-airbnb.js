@@ -112,6 +112,12 @@ function recalculate() {
   $("label-recette-creche").textContent =
     `Recette crèche (${capaciteCreche} enfants)`;
 
+  $("resume-text").textContent =
+    `Immeuble de quatre niveaux à Dschang : un sous-sol dédié à une crèche ` +
+    `de ${capaciteCreche} enfants, et trois étages de logements loués ` +
+    `(appartements d'une et deux chambres). Deux activités ` +
+    `complémentaires : revenus locatifs réguliers et exploitation de la crèche.`;
+
   const tarifCreche = Number($("tarif-creche").value) || 0;
   const recetteCrecheMensuelle = tarifCreche * capaciteCreche;
   const recetteCrecheAnnuelle = recetteCrecheMensuelle * 12;
