@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-11-10"
 
 [vars]
-ALLOWED_ORIGIN = "https://laurencengankem.github.io"
+ALLOWED_ORIGIN = "https://ngankem.online"
 BACKUP_PREFIX = "json-backup"
 
 [[kv_namespaces]]
