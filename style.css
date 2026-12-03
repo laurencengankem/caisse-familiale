@@ -669,6 +669,14 @@ footer {
   margin-top: 4px;
 }
 
+.project-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
 .project-icon {
   width: 48px;
   height: 48px;
@@ -684,6 +692,27 @@ footer {
   display: inline-block;
   margin-top: 16px;
   text-decoration: none;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.project-gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(26, 43, 74, .045);
+}
+
+@media (max-width: 600px) {
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* BUSINESS PLAN PLACEHOLDER */
