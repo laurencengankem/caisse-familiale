@@ -260,4 +260,8 @@ document.querySelectorAll("[data-scenario]").forEach((button) => {
 
 $("reset-button").addEventListener("click", resetDefaults);
 
+$("export-pdf-button").addEventListener("click", () => {
+  window.print();
+});
+
 recalculate();
