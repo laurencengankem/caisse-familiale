@@ -709,6 +709,13 @@ footer {
   box-shadow: 0 10px 30px rgba(26, 43, 74, .045);
 }
 
+.project-gallery img.plan-image {
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #e1e7f0;
+}
+
 /* BUSINESS PLAN PLACEHOLDER */
 
 .business-plan-placeholder {
